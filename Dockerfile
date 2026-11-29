@@ -9,7 +9,7 @@ RUN npm ci
 COPY . .
 
 # Prefer a pre-bundled APK under public/downloads; otherwise fetch at build time.
-ARG APK_URL=https://expo.dev/artifacts/eas/DVs0mq5UquL262sqk4drwXmKJrTo0CNDLYz4D-riK9M.apk
+ARG APK_URL=https://expo.dev/artifacts/eas/9ALYdsqw7evKPon-RsrAo-QMOMSTFo0zf8w8Pivb91Y.apk
 ARG APK_NAME=nexus-bank-0.0.1.apk
 RUN mkdir -p public/downloads \
   && if [ -s "public/downloads/${APK_NAME}" ]; then \

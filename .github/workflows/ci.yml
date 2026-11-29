@@ -61,6 +61,7 @@ jobs:
           push: true
           build-args: |
             APK_URL=${{ vars.NEXUS_BANK_APK_URL != '' && vars.NEXUS_BANK_APK_URL || 'https://expo.dev/artifacts/eas/9ALYdsqw7evKPon-RsrAo-QMOMSTFo0zf8w8Pivb91Y.apk' }}
+            PRO_APK_URL=${{ vars.NEXUS_BANK_PRO_APK_URL != '' && vars.NEXUS_BANK_PRO_APK_URL || 'https://expo.dev/artifacts/eas/jvYTzQWdX_WMOoBE_L53vZr8BHPhbflWPga8O4JRBic.apk' }}
           tags: |
             ${{ env.DOCKER_ORGANIZATION }}/${{ env.IMAGE_NAME }}:latest
             ${{ env.DOCKER_ORGANIZATION }}/${{ env.IMAGE_NAME }}:${{ steps.sha.outputs.short_sha }}

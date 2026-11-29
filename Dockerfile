@@ -25,6 +25,24 @@ RUN mkdir -p public/downloads \
   && cp "public/downloads/${APK_NAME}" public/downloads/nexus-bank.apk \
   && test -s "public/downloads/${APK_NAME}"
 
+ARG PRO_APK_URL=https://expo.dev/artifacts/eas/jvYTzQWdX_WMOoBE_L53vZr8BHPhbflWPga8O4JRBic.apk
+ARG PRO_APK_NAME=nexus-bank-pro-0.0.1.apk
+RUN if [ -s "public/downloads/${PRO_APK_NAME}" ]; then \
+      echo "Using checked-in APK ${PRO_APK_NAME}"; \
+    elif [ -s public/downloads/nexus-bank-pro.apk ]; then \
+      cp public/downloads/nexus-bank-pro.apk "public/downloads/${PRO_APK_NAME}"; \
+    elif [ -n "${PRO_APK_URL}" ]; then \
+      apt-get update \
+      && apt-get install -y --no-install-recommends curl ca-certificates \
+      && curl -fsSL -o "public/downloads/${PRO_APK_NAME}" "${PRO_APK_URL}" \
+      && rm -rf /var/lib/apt/lists/*; \
+    else \
+      echo "PRO_APK_URL is required when the professional APK is not in the build context" >&2; \
+      exit 1; \
+    fi \
+  && cp "public/downloads/${PRO_APK_NAME}" public/downloads/nexus-bank-pro.apk \
+  && test -s "public/downloads/${PRO_APK_NAME}"
+
 RUN npm run build
 
 FROM nginx:1.27-alpine
@@ -33,7 +51,9 @@ COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=builder /app/dist /usr/share/nginx/html
 
 RUN test -s /usr/share/nginx/html/downloads/nexus-bank-0.0.1.apk \
-  && test -s /usr/share/nginx/html/downloads/nexus-bank.apk
+  && test -s /usr/share/nginx/html/downloads/nexus-bank.apk \
+  && test -s /usr/share/nginx/html/downloads/nexus-bank-pro-0.0.1.apk \
+  && test -s /usr/share/nginx/html/downloads/nexus-bank-pro.apk
 
 EXPOSE 8080
 

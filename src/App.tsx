@@ -54,43 +54,43 @@ function PlayIcon() {
   );
 }
 
-function StoreButtons({
-  appleLabel,
-  googleLabel,
-  className = "",
+function ProductDownloads({
+  title,
+  androidHref,
+  androidFile,
+  iosHref,
 }: {
-  appleLabel: string;
-  googleLabel: string;
-  className?: string;
+  title: string;
+  androidHref: string;
+  androidFile: string;
+  iosHref: string;
 }) {
   return (
-    <div className={`store-buttons ${className}`.trim()}>
-      <a
-        className="store-btn store-btn-apple"
-        href={STORE_LINKS.apple}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <AppleIcon />
-        <span className="store-btn-text">
-          <small>Download on the</small>
-          <strong>{appleLabel}</strong>
-        </span>
-      </a>
-      <a
-        className="store-btn store-btn-google"
-        href={STORE_LINKS.google}
-        download={STORE_LINKS.google.startsWith("/") ? "nexus-bank.apk" : undefined}
-        target={STORE_LINKS.google.startsWith("/") ? undefined : "_blank"}
-        rel={STORE_LINKS.google.startsWith("/") ? undefined : "noopener noreferrer"}
-      >
-        <PlayIcon />
-        <span className="store-btn-text">
-          <small>Get it on</small>
-          <strong>{googleLabel}</strong>
-        </span>
-      </a>
-    </div>
+    <article className="download-app">
+      <h3>{title}</h3>
+      <div className="store-buttons">
+        <a
+          className="store-btn store-btn-google"
+          href={androidHref}
+          download={androidHref.startsWith("/") ? androidFile : undefined}
+          target={androidHref.startsWith("/") ? undefined : "_blank"}
+          rel={androidHref.startsWith("/") ? undefined : "noopener noreferrer"}
+        >
+          <PlayIcon />
+          <span className="store-btn-text">
+            <small>Android</small>
+            <strong>APK</strong>
+          </span>
+        </a>
+        <a className="store-btn store-btn-apple" href={iosHref} target="_blank" rel="noopener noreferrer">
+          <AppleIcon />
+          <span className="store-btn-text">
+            <small>iOS</small>
+            <strong>App Store</strong>
+          </span>
+        </a>
+      </div>
+    </article>
   );
 }
 
@@ -310,7 +310,20 @@ export default function App() {
               <p className="section-kicker">{t.download.kicker}</p>
               <h2 className="section-title">{t.download.title}</h2>
               <p className="section-text">{t.download.text}</p>
-              <StoreButtons appleLabel={t.download.apple} googleLabel={t.download.google} />
+              <div className="download-apps">
+                <ProductDownloads
+                  title={t.download.google}
+                  androidHref={STORE_LINKS.google}
+                  androidFile="nexus-bank.apk"
+                  iosHref={STORE_LINKS.apple}
+                />
+                <ProductDownloads
+                  title={t.download.pro}
+                  androidHref={STORE_LINKS.pro}
+                  androidFile="nexus-bank-pro.apk"
+                  iosHref={STORE_LINKS.applePro}
+                />
+              </div>
             </Reveal>
           </div>
         </section>

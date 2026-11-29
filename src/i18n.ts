@@ -49,6 +49,7 @@ export type Copy = {
     text: string;
     apple: string;
     google: string;
+    pro: string;
   };
   proof: {
     kicker: string;
@@ -192,9 +193,10 @@ export const copies: Record<Lang, Copy> = {
     download: {
       kicker: "Installer",
       title: "Téléchargez Nexus Bank.",
-      text: "Disponible sur iOS et Android. Téléchargez l’APK Android directement, ou ouvrez l’App Store.",
+      text: "Disponible sur iOS et Android. Téléchargez l’application personnelle ou professionnelle, ou ouvrez l’App Store.",
       apple: "App Store",
-      google: "Android APK",
+      google: "Télécharger Nexus Bank pour les particuliers",
+      pro: "Télécharger Nexus Bank pour les professionnels",
     },
     proof: {
       kicker: "Avec Nexus Bank",
@@ -353,9 +355,10 @@ export const copies: Record<Lang, Copy> = {
     download: {
       kicker: "Install",
       title: "Download Nexus Bank.",
-      text: "Available on iOS and Android. Download the Android APK directly, or open the App Store.",
+      text: "Available on iOS and Android. Download the personal or professional app, or open the App Store.",
       apple: "App Store",
-      google: "Android APK",
+      google: "Download Nexus Bank for personal",
+      pro: "Download Nexus Bank for professional",
     },
     proof: {
       kicker: "With Nexus Bank",
@@ -513,9 +516,10 @@ export const copies: Record<Lang, Copy> = {
     download: {
       kicker: "تثبيت",
       title: "حمّل بنك نكسوس.",
-      text: "متاح على iOS وAndroid. حمّل ملف APK لأندرويد مباشرة، أو افتح App Store.",
+      text: "متاح على iOS وAndroid. حمّل التطبيق للأفراد أو للمهنيين، أو افتح App Store.",
       apple: "App Store",
-      google: "Android APK",
+      google: "حمّل بنك نكسوس للأفراد",
+      pro: "حمّل بنك نكسوس للمهنيين",
     },
     proof: {
       kicker: "مع بنك نكسوس",
@@ -574,4 +578,10 @@ export const STORE_LINKS = {
   google:
     (import.meta.env.VITE_ANDROID_APK_URL as string | undefined) ||
     "/downloads/nexus-bank-0.0.1.apk",
+  pro:
+    (import.meta.env.VITE_ANDROID_PRO_APK_URL as string | undefined) ||
+    "/downloads/nexus-bank-pro-0.0.1.apk",
+  applePro:
+    (import.meta.env.VITE_APP_STORE_PRO_URL as string | undefined) ||
+    "https://apps.apple.com/app/nexus-bank-pro",
 };

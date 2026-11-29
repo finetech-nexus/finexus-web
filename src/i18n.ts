@@ -166,6 +166,10 @@ export const copies: Record<Lang, Copy> = {
           title: "Offres & abonnements",
           text: "Catalogue, recharge mobile, souscriptions — et suivi de vos abonnements actifs.",
         },
+        {
+          title: "Services",
+          text: "Recharge mobile, paiement de factures et souscription d’assurance, depuis le même compte.",
+        },
       ],
     },
     trust: {
@@ -332,6 +336,10 @@ export const copies: Record<Lang, Copy> = {
           title: "Offers & subscriptions",
           text: "Catalog, mobile top-up, subscriptions — and a single list of active ones.",
         },
+        {
+          title: "Services",
+          text: "Mobile top-up, bill payment and insurance subscription, from the same account.",
+        },
       ],
     },
     trust: {
@@ -496,6 +504,10 @@ export const copies: Record<Lang, Copy> = {
         {
           title: "العروض والاشتراكات",
           text: "كتالوج وتعبئة واشتراكات — وقائمة واحدة للاشتراكات النشطة.",
+        },
+        {
+          title: "الخدمات",
+          text: "تعبئة الجوال ودفع الفواتير والاشتراك في التأمين، من الحساب نفسه.",
         },
       ],
     },

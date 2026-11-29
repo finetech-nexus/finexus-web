@@ -56,11 +56,15 @@ function PlayIcon() {
 
 function ProductDownloads({
   title,
+  text,
+  playLabel,
   androidHref,
   androidFile,
   iosHref,
 }: {
   title: string;
+  text: string;
+  playLabel: string;
   androidHref: string;
   androidFile: string;
   iosHref: string;
@@ -68,6 +72,7 @@ function ProductDownloads({
   return (
     <article className="download-app">
       <h3>{title}</h3>
+      <p>{text}</p>
       <div className="store-buttons">
         <a
           className="store-btn store-btn-google"
@@ -78,8 +83,8 @@ function ProductDownloads({
         >
           <PlayIcon />
           <span className="store-btn-text">
-            <small>Android</small>
-            <strong>APK</strong>
+            <small>Get it on</small>
+            <strong>{playLabel}</strong>
           </span>
         </a>
         <a className="store-btn store-btn-apple" href={iosHref} target="_blank" rel="noopener noreferrer">
@@ -309,16 +314,19 @@ export default function App() {
             <Reveal>
               <p className="section-kicker">{t.download.kicker}</p>
               <h2 className="section-title">{t.download.title}</h2>
-              <p className="section-text">{t.download.text}</p>
               <div className="download-apps">
                 <ProductDownloads
                   title={t.download.google}
+                  text={t.download.personalText}
+                  playLabel={t.download.play}
                   androidHref={STORE_LINKS.google}
                   androidFile="nexus-bank.apk"
                   iosHref={STORE_LINKS.apple}
                 />
                 <ProductDownloads
                   title={t.download.pro}
+                  text={t.download.proText}
+                  playLabel={t.download.play}
                   androidHref={STORE_LINKS.pro}
                   androidFile="nexus-bank-pro.apk"
                   iosHref={STORE_LINKS.applePro}

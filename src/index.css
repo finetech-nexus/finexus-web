@@ -714,7 +714,7 @@ section {
   background: linear-gradient(180deg, #eef6f2, var(--paper));
 }
 
-.download .section-text {
+.download .section-title {
   margin-bottom: 0;
 }
 
@@ -731,9 +731,17 @@ section {
 }
 
 .download-app h3 {
-  margin: 0 0 0.85rem;
+  margin: 0 0 0.45rem;
   font-size: 1.15rem;
   letter-spacing: -0.03em;
+}
+
+.download-app p {
+  margin: 0 0 1rem;
+  max-width: 28rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
 }
 
 .store-buttons {
@@ -775,11 +783,9 @@ section {
 }
 
 .store-btn-text strong {
-  max-width: 16rem;
-  font-size: 0.98rem;
+  font-size: 1.02rem;
   font-weight: 700;
   letter-spacing: -0.02em;
-  white-space: normal;
 }
 
 .store-btn-google {

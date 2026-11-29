@@ -46,9 +46,11 @@ export type Copy = {
   download: {
     kicker: string;
     title: string;
-    text: string;
+    personalText: string;
+    proText: string;
     apple: string;
     google: string;
+    play: string;
     pro: string;
   };
   proof: {
@@ -193,9 +195,13 @@ export const copies: Record<Lang, Copy> = {
     download: {
       kicker: "Installer",
       title: "Téléchargez Nexus Bank.",
-      text: "Disponible sur iOS et Android. Téléchargez l’application personnelle ou professionnelle, ou ouvrez l’App Store.",
+      personalText:
+        "Disponible sur iOS et Android. Téléchargez l’application personnelle, ou ouvrez l’App Store.",
+      proText:
+        "Disponible sur iOS et Android. Téléchargez l’application professionnelle, ou ouvrez l’App Store.",
       apple: "App Store",
       google: "Télécharger Nexus Bank pour les particuliers",
+      play: "Google Play",
       pro: "Télécharger Nexus Bank pour les professionnels",
     },
     proof: {
@@ -355,9 +361,13 @@ export const copies: Record<Lang, Copy> = {
     download: {
       kicker: "Install",
       title: "Download Nexus Bank.",
-      text: "Available on iOS and Android. Download the personal or professional app, or open the App Store.",
+      personalText:
+        "Available on iOS and Android. Download the personal app, or open the App Store.",
+      proText:
+        "Available on iOS and Android. Download the professional app, or open the App Store.",
       apple: "App Store",
       google: "Download Nexus Bank for personal",
+      play: "Google Play",
       pro: "Download Nexus Bank for professional",
     },
     proof: {
@@ -516,9 +526,11 @@ export const copies: Record<Lang, Copy> = {
     download: {
       kicker: "تثبيت",
       title: "حمّل بنك نكسوس.",
-      text: "متاح على iOS وAndroid. حمّل التطبيق للأفراد أو للمهنيين، أو افتح App Store.",
+      personalText: "متاح على iOS وAndroid. حمّل التطبيق للأفراد، أو افتح App Store.",
+      proText: "متاح على iOS وAndroid. حمّل التطبيق للمهنيين، أو افتح App Store.",
       apple: "App Store",
       google: "حمّل بنك نكسوس للأفراد",
+      play: "Google Play",
       pro: "حمّل بنك نكسوس للمهنيين",
     },
     proof: {

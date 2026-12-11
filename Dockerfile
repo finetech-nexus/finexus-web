@@ -25,7 +25,7 @@ RUN mkdir -p public/downloads \
   && cp "public/downloads/${APK_NAME}" public/downloads/nexus-bank.apk \
   && test -s "public/downloads/${APK_NAME}"
 
-ARG PRO_APK_URL=https://expo.dev/artifacts/eas/XiSwH0jKQQX5M1exhEfz21KTisR6j9iKmiVuWbhZUdw.apk
+ARG PRO_APK_URL=https://expo.dev/artifacts/eas/UENPZ7tTmOPx2XZTzFrDs_0O9FKaBHbPuMWnukOYuo8.apk
 ARG PRO_APK_NAME=nexus-bank-pro-0.0.1.apk
 RUN if [ -s "public/downloads/${PRO_APK_NAME}" ]; then \
       echo "Using checked-in APK ${PRO_APK_NAME}"; \
